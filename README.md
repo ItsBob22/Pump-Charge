@@ -1,36 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 256" width="1080" height="256" role="img" aria-labelledby="title">
-  <title id="title">Pump Charge — ULTRAKILL mod manager</title>
-  <defs>
-    <pattern id="bars" width="24" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-18)">
-      <rect width="18" height="28" fill="#ff2525"/>
-    </pattern>
-    <pattern id="scan" width="1" height="4" patternUnits="userSpaceOnUse">
-      <rect width="1" height="1" fill="#000" opacity=".18"/>
-    </pattern>
-    <path id="p" fill-rule="evenodd" d="M0 0H65L78 13V58L65 71H24V106H0ZM24 22V49H54V22Z"/>
-  </defs>
-  <rect width="1080" height="256" fill="#090909"/>
-  <g font-family="monospace" font-weight="bold" font-size="20" letter-spacing="2" fill="white">
-    <text x="48" y="43">ULTRAKILL // MOD MANAGER</text>
-    <text x="1032" y="43" text-anchor="end" fill="#ff3535">WIN64 + STEAM</text>
-  </g>
-  <g transform="translate(65 73) skewX(-10)" fill="white">
-    <use href="#p"/>
-    <path d="M88 0H112V83H142V0H166V93L153 106H101L88 93Z"/>
-    <path d="M176 106V0H202L225 43L248 0H274V106H250V45L225 90L200 45V106Z"/>
-    <use href="#p" x="284"/>
-    <g fill="#ff2525" transform="translate(407)">
-      <path d="M78 0V23H24V83H78V106H13L0 93V13L13 0Z"/>
-      <path d="M88 0H112V41H142V0H166V106H142V64H112V106H88Z"/>
-      <path fill-rule="evenodd" d="M176 106V13L189 0H241L254 13V106H230V73H200V106ZM200 23V51H230V23Z"/>
-      <use href="#p" x="264"/>
-      <path d="M300 64H327L348 106H320Z"/>
-      <path d="M432 0V23H378V83H408V65H393V44H432V106H367L354 93V13L367 0Z"/>
-      <path d="M442 0H520V22H466V42H511V64H466V84H520V106H442Z"/>
-      <path d="M937 0" fill="none"/>
-    </g>
-  </g>
-  <path fill="#fff" d="M1007 73H1040L1012 116H1033L977 179L994 132H975Z"/>
-  <rect x="47" y="207" width="986" height="19" fill="url(#bars)"/>
-  <rect width="1080" height="256" fill="url(#scan)"/>
-</svg>
+![Pump Charge — ULTRAKILL mod manager for Windows and Steam](.github/pump-charge.svg)
+
+<p align="center">
+  <a href="https://github.com/ItsBob22/Pump-Charge/releases"><strong>Download Pump Charge (pre-release)</strong></a> &nbsp; // &nbsp;
+  <a href="#first-launch">First launch</a> &nbsp; // &nbsp;
+  <a href="#build-from-source">Build from source</a>
+</p>
+
+**Pump Charge** is a mod manager for the Steam version of ULTRAKILL on 64-bit Windows. Keep a profile for P-rank attempts, duplicate it for experiments, or hit **PLAY VANILLA** to skip mods for a run.
+
+## First launch
+
+1. Close ULTRAKILL. Download `PumpCharge.exe` from [Releases](https://github.com/ItsBob22/Pump-Charge/releases) and run it. The release build includes the .NET runtime.
+2. Check the ULTRAKILL build number in the sidebar. If the game wasn't detected, click **CHANGE GAME FOLDER** and select your Steam installation of ULTRAKILL.
+3. Click **INSTALL BEPINEX**. Once setup finishes, the button changes to **PLAY MODDED**.
+4. Open **BROWSE**, find a mod on Thunderstore and click **INSTALL**. Already have a mod? Drop its `.zip` or `.dll` anywhere in the window.
+5. Check the enabled mods under **MODS**, then hit **PLAY MODDED** to launch through Steam.
+
+> [!TIP]
+> **PLAY VANILLA** disables the mod loader for that launch. Your active profile stays intact.
+
+## Try a mod without losing your setup
+
+Close the game, open **PROFILES** and click **DUPLICATE** beside your usual profile. Rename the copy, select it, then install the new mod. Each profile has its own BepInEx plugins, configs and log.
+
+| Panel | What you can do |
+| --- | --- |
+| **MODS** | Toggle individual mods, import local files or open the active mod folder. |
+| **PROFILES** | Create, duplicate, rename and switch setups. |
+| **BROWSE** | Search Thunderstore, install packages with their dependencies and update installed mods. |
+| **CONFIGS** | Edit mod settings. You can also drop a `.cfg` file into the window to import it. |
+| **LOG** | Check the last modded run for errors. |
+
+If a run breaks, check **LOG**, close ULTRAKILL and disable the newest mod under **MODS**. Select your original profile to go back to the setup that worked.
+
+<details>
+<summary><strong>Where does Pump Charge put my files?</strong></summary>
+
+Paste `%APPDATA%\PumpCharge` into File Explorer. Back up the `profiles` directory to keep your mod setups and `settings.json` to preserve your game path and active profile.
+
+Pump Charge installs the Doorstop loader in the game folder. The BepInEx files for each profile live under `profiles`.
+
+</details>
+
+## Build from source
+
+Use Windows with the **.NET 10 SDK**. From the repository root, run these commands in PowerShell.
+
+```powershell
+dotnet build PumpCharge.slnx
+dotnet test tests/PumpCharge.Tests --no-build
+dotnet run --project src/PumpCharge
+```
+
+To produce a standalone `dist\PumpCharge.exe` like the [release workflow](.github/workflows/release.yml), run
+
+```powershell
+dotnet publish src/PumpCharge -c Release -r win-x64 --self-contained -o dist -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
