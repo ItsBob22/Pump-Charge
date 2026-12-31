@@ -1,0 +1,44 @@
+<UserControl x:Class="PumpCharge.Pages.LogPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PumpCharge.Controls"
+             c:Motion.Reveal="0">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="{StaticResource ItemGap}">
+      <TextBlock Text="LOG" Style="{StaticResource Heading}" />
+      <Button DockPanel.Dock="Right" Content="SHOW FILE" Margin="{StaticResource LinkGap}"
+              Command="{Binding ShowFileCommand}" Style="{StaticResource LinkButton}" />
+      <Button DockPanel.Dock="Right" Content="COPY" Command="{Binding CopyCommand}" Style="{StaticResource LinkButton}" />
+    </DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="{StaticResource ItemGap}">
+      <RadioButton Content="{Binding ModErrorsText}" IsChecked="{Binding ShowMods}" Margin="{StaticResource FilterGap}"
+                   Style="{StaticResource FilterLink}" />
+      <RadioButton Content="{Binding GameErrorsText}" IsChecked="{Binding ShowGame}" Margin="{StaticResource FilterGap}"
+                   Style="{StaticResource FilterLink}" />
+      <RadioButton Content="Everything" IsChecked="{Binding ShowAll}" Style="{StaticResource FilterLink}" />
+    </StackPanel>
+    <Grid>
+      <TextBlock Text="{Binding Status}" Style="{StaticResource Description}" />
+      <ItemsControl ItemsSource="{Binding Entries}" Style="{StaticResource VirtualList}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Margin="{StaticResource ItemGap}">
+              <TextBlock Text="{Binding Origin}">
+                <TextBlock.Style>
+                  <Style TargetType="TextBlock" BasedOn="{StaticResource Description}">
+                    <Style.Triggers>
+                      <DataTrigger Binding="{Binding IsError}" Value="True">
+                        <Setter Property="Foreground" Value="{StaticResource Alert}" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </TextBlock.Style>
+              </TextBlock>
+              <TextBlock Text="{Binding Text}" Style="{StaticResource Body}" />
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </DockPanel>
+</UserControl>

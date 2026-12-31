@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/PumpCharge/PumpCharge.csproj" />
+  <Project Path="tests/PumpCharge.Tests/PumpCharge.Tests.csproj" />
+  <Project Path="mods/HelloUltrakill/HelloUltrakill.csproj" />
+</Solution>

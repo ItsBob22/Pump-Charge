@@ -1,0 +1,49 @@
+<UserControl x:Class="PumpCharge.Pages.BrowsePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PumpCharge.Controls"
+             c:Motion.Reveal="0">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="{StaticResource ItemGap}">
+      <TextBlock Text="BROWSE" Style="{StaticResource Heading}" />
+      <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" Tag="Search Thunderstore"
+               Margin="{StaticResource LinkGap}" AutomationProperties.Name="Search Thunderstore"
+               Style="{StaticResource Input}" />
+    </DockPanel>
+    <DockPanel DockPanel.Dock="Bottom" LastChildFill="False">
+      <TextBlock Text="{Binding Status}" Margin="{StaticResource SectionGap}" AutomationProperties.LiveSetting="Polite"
+                 Style="{StaticResource Description}" />
+      <Button DockPanel.Dock="Right" Content="CANCEL" Margin="{StaticResource SectionGap}" Command="{Binding InstallCancelCommand}"
+              Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVisibility}}"
+              Style="{StaticResource LinkButton}" />
+      <Button DockPanel.Dock="Right" Content="RETRY" Margin="{StaticResource SectionGap}" Command="{Binding LoadCommand}"
+              Visibility="{Binding CanRetry, Converter={StaticResource BoolToVisibility}}"
+              Style="{StaticResource LinkButton}" />
+    </DockPanel>
+
+    <ItemsControl ItemsSource="{Binding Rows}" Style="{StaticResource VirtualList}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <DockPanel Margin="{StaticResource ItemGap}">
+            <Button DockPanel.Dock="Right" Content="{Binding ActionText}" Margin="{StaticResource LinkGap}"
+                    Command="{Binding DataContext.InstallCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    CommandParameter="{Binding}" Style="{StaticResource LinkButton}" />
+            <Button DockPanel.Dock="Right" Content="VIEW" ToolTip="Open on thunderstore.io"
+                    Margin="{StaticResource LinkGap}" CommandParameter="{Binding}"
+                    Command="{Binding DataContext.OpenPageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    Style="{StaticResource LinkButton}" />
+            <StackPanel>
+              <TextBlock Style="{StaticResource RowText}">
+                <Run Text="{Binding Package.Name, Mode=OneWay}" />
+                <Run Text="{Binding Package.Version, Mode=OneWay}" Foreground="{StaticResource TextMuted}" />
+              </TextBlock>
+              <TextBlock Text="{Binding Package.Description}" ToolTip="{Binding Package.Description}"
+                         Style="{StaticResource Description}" />
+              <TextBlock Text="{Binding Details}" Style="{StaticResource Description}" />
+            </StackPanel>
+          </DockPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </DockPanel>
+</UserControl>

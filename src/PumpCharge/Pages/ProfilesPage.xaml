@@ -1,0 +1,65 @@
+<UserControl x:Class="PumpCharge.Pages.ProfilesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PumpCharge.Controls"
+             c:Motion.Reveal="0">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Text="PROFILES" Margin="{StaticResource ItemGap}" Style="{StaticResource Heading}" />
+
+    <DockPanel DockPanel.Dock="Bottom" Margin="{StaticResource SectionGap}">
+      <Button DockPanel.Dock="Right" Content="CREATE" Margin="{StaticResource LinkGap}"
+              Command="{Binding CreateCommand}" Style="{StaticResource LinkButton}" />
+      <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" Tag="New profile name"
+               AutomationProperties.Name="New profile name" Style="{StaticResource Input}">
+        <TextBox.InputBindings>
+          <KeyBinding Key="Enter" Command="{Binding CreateCommand}" />
+        </TextBox.InputBindings>
+      </TextBox>
+    </DockPanel>
+    <TextBlock DockPanel.Dock="Bottom" c:Motion.TypedText="{Binding Message}" AutomationProperties.LiveSetting="Polite"
+               Style="{StaticResource Notice}" />
+
+    <ScrollViewer Style="{StaticResource PageScroller}">
+      <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Grid Margin="{StaticResource ItemGap}">
+              <DockPanel x:Name="Normal">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                  <Button Content="RENAME" Command="{Binding StartRenameCommand}" Style="{StaticResource LinkButton}" />
+                  <Button Content="DUPLICATE" Margin="{StaticResource LinkGap}" Command="{Binding DuplicateCommand}"
+                          Style="{StaticResource LinkButton}" />
+                  <c:ConfirmButton Content="DELETE" Margin="{StaticResource LinkGap}" Command="{Binding DeleteCommand}"
+                                   Style="{StaticResource ConfirmLink}" />
+                </StackPanel>
+                <RadioButton Content="{Binding Name}" IsChecked="{Binding IsActive}" GroupName="Profiles"
+                             Style="{StaticResource Toggle}" />
+              </DockPanel>
+              <DockPanel x:Name="Renaming" Visibility="Collapsed">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                  <Button Content="SAVE" Margin="{StaticResource LinkGap}" Command="{Binding RenameCommand}"
+                          Style="{StaticResource LinkButton}" />
+                  <Button Content="CANCEL" Margin="{StaticResource LinkGap}" Command="{Binding CancelRenameCommand}"
+                          Style="{StaticResource LinkButton}" />
+                </StackPanel>
+                <TextBox Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Profile name"
+                         IsVisibleChanged="OnRenameBoxShown" Style="{StaticResource Input}">
+                  <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding RenameCommand}" />
+                    <KeyBinding Key="Escape" Command="{Binding CancelRenameCommand}" />
+                  </TextBox.InputBindings>
+                </TextBox>
+              </DockPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding IsRenaming}" Value="True">
+                <Setter TargetName="Normal" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Renaming" Property="Visibility" Value="Visible" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

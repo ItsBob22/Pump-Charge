@@ -1,0 +1,43 @@
+<UserControl x:Class="PumpCharge.Pages.ModsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PumpCharge.Controls"
+             c:Motion.Reveal="0">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="{StaticResource ItemGap}">
+      <TextBlock Text="MODS" Style="{StaticResource Heading}" />
+      <Button DockPanel.Dock="Right" Content="OPEN FOLDER" Margin="{StaticResource LinkGap}"
+              Command="{Binding OpenModsFolderCommand}" Style="{StaticResource LinkButton}" />
+      <Button DockPanel.Dock="Right" Content="IMPORT" Command="{Binding ImportCommand}" Style="{StaticResource LinkButton}" />
+    </DockPanel>
+    <TextBlock DockPanel.Dock="Bottom" Text="Drop files anywhere to import." Style="{StaticResource Description}" />
+    <Grid>
+      <TextBlock Text="No mods yet." Visibility="{Binding HasNoMods, Converter={StaticResource BoolToVisibility}}"
+                 Style="{StaticResource RowText}" />
+      <ScrollViewer Style="{StaticResource PageScroller}">
+        <ItemsControl ItemsSource="{Binding Mods}" Focusable="False">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <DockPanel Margin="{StaticResource ItemGap}" c:Motion.Reveal="0">
+                <CheckBox DockPanel.Dock="Left" IsChecked="{Binding Enabled}"
+                          AutomationProperties.Name="{Binding Mod.Name}" Style="{StaticResource Toggle}" />
+                <c:ConfirmButton DockPanel.Dock="Right" Content="REMOVE" Margin="{StaticResource LinkGap}"
+                        Command="{Binding DataContext.RemoveModCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        CommandParameter="{Binding Mod}" Style="{StaticResource ConfirmLink}" />
+                <StackPanel Margin="{StaticResource LeftGap}" VerticalAlignment="Center">
+                  <TextBlock Style="{StaticResource RowText}">
+                    <Run Text="{Binding Mod.Name, Mode=OneWay}" />
+                    <Run Text="{Binding Mod.Version, Mode=OneWay}" Foreground="{StaticResource TextMuted}" />
+                  </TextBlock>
+                  <TextBlock Text="{Binding Mod.Description}" ToolTip="{Binding Mod.Description}"
+                             Style="{StaticResource Description}" />
+                  <TextBlock Text="{Binding Mod.Warning}" Style="{StaticResource AlertText}" />
+                </StackPanel>
+              </DockPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Grid>
+  </DockPanel>
+</UserControl>

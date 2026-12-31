@@ -1,0 +1,62 @@
+<UserControl x:Class="PumpCharge.Pages.ConfigPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PumpCharge.Controls"
+             c:Motion.Reveal="0">
+  <DockPanel>
+    <Grid DockPanel.Dock="Top" Margin="{StaticResource ItemGap}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <TextBlock Text="CONFIGS" Style="{StaticResource Heading}" />
+      <ComboBox Grid.Column="1" ItemsSource="{Binding Files}" SelectedItem="{Binding Selected}" Margin="{StaticResource LinkGap}"
+                AutomationProperties.Name="Config file" Style="{StaticResource Select}" />
+    </Grid>
+    <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" TextWrapping="Wrap" Style="{StaticResource Description}" />
+
+    <ScrollViewer x:Name="Settings" Style="{StaticResource PageScroller}">
+      <ItemsControl ItemsSource="{Binding Sections}" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <StackPanel>
+              <TextBlock Text="{Binding Name}" Margin="{StaticResource ItemGap}" Style="{StaticResource Heading}" />
+              <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Grid Margin="{StaticResource ConfigRowGap}">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="2*" />
+                      </Grid.ColumnDefinitions>
+                      <StackPanel>
+                        <TextBlock Text="{Binding Key}" Style="{StaticResource RowText}" />
+                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Style="{StaticResource Description}" />
+                        <TextBlock Text="{Binding Error}" AutomationProperties.LiveSetting="Polite"
+                                   Style="{StaticResource AlertText}" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Margin="{StaticResource LinkGap}">
+                        <CheckBox IsChecked="{Binding IsOn}" HorizontalAlignment="Left"
+                                  AutomationProperties.Name="{Binding Key}" Style="{StaticResource Toggle}"
+                                  Visibility="{Binding IsToggle, Converter={StaticResource BoolToVisibility}}" />
+                        <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}"
+                                  AutomationProperties.Name="{Binding Key}" Style="{StaticResource Select}"
+                                  Visibility="{Binding IsChoice, Converter={StaticResource BoolToVisibility}}" />
+                        <TextBox Text="{Binding Value}" AutomationProperties.Name="{Binding Key}"
+                                 KeyDown="OnTextKeyDown" Style="{StaticResource Input}"
+                                 Visibility="{Binding IsText, Converter={StaticResource BoolToVisibility}}" />
+                        <Button Content="RESET" ToolTip="Reset to default" Command="{Binding ResetCommand}"
+                                Style="{StaticResource LinkButton}"
+                                Visibility="{Binding CanReset, Converter={StaticResource BoolToVisibility}}" />
+                      </StackPanel>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>
